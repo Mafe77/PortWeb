@@ -140,7 +140,7 @@ export default function MyCanvas() {
         </Canvas>
       </section>
       <section id="projects">
-        <Slides slidesData={slidesData} />
+        {/* <Slides slidesData={slidesData} /> */}
       </section>
     </div>
   );

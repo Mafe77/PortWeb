@@ -1,37 +1,84 @@
-import "../App.css";
-import { PiBatteryFullDuotone } from "react-icons/pi";
+import { useState, useEffect, Component } from "react";
+import { useAppState } from "../AppContext.jsx";
 
-function NavBarV2() {
-  const active = "text-primary bg-secondary";
-  return (
-    <nav className="mx-width flex flex-row justify-between text-secondary glow-sub ">
-      <div className="circle absolute -top-[0.25em] -right-[.30em]"></div>
-      <div className="circle absolute -top-[0.25em] -left-[.30em]"></div>
-      <div className="circle absolute -bottom-[0.25em] -right-[.30em]"></div>
-      <div className="circle absolute -bottom-[0.25em] -left-[.30em]"></div>
-      <div className="text-sm relative -top-2">[-- PORTFOLIO 2025 ]</div>
-      <div className="text-lg flex justify-between gap-10 relative -top-2 glow right-9">
-        <a href="#home" className="hover:text-primary hover:bg-secondary px-2">
-          HOME
-        </a>
-        <a
-          href="#projects"
-          className="mx-22 hover:text-primary hover:bg-secondary px-2"
-        >
-          PROJECTS
-        </a>
-        <a
-          href="#contact"
-          className="hover:text-primary hover:bg-secondary px-2"
-        >
-          CONTACT
-        </a>
-      </div>
-      <div className="text-4xl relative top-1 p-0 m-0">
-        <PiBatteryFullDuotone />
-      </div>
-    </nav>
-  );
+import WindowsLogo from "../icons/Windows-Icon.png"
+import GameIcon from "../icons/Game-Icon.png"
+import ProfileIcon from "../icons/Profile-Icon.png"
+import ProjectsIcon from "../icons/Projects-Icon.png"
+import FileIcon from "../icons/File-Icon.png"
+
+
+function Clock() {
+    const [time, setTime] = useState(new Date());
+
+    useEffect(() => {
+        const interval = setInterval(() => setTime(new Date()), 1000);
+        return () => clearInterval(interval);
+    }, []);
+
+    const formatted = time.toLocaleTimeString([], {
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+    });
+
+    return <button className='Win-Border m-1 px-2 font-semibold'>{formatted}</button>;
 }
 
-export default NavBarV2;
+function TaskbarButton({ active, onClick, children }) {
+    return (
+        <button
+            onClick={onClick}
+            className={`flex flex-row items-center gap-1 h-7 px-3 m-1 rounded-sm font-semibold text-sm
+                transition-colors cursor-pointer
+                ${active
+                    ? 'Win-Border-Rev bg-[#DFE1E4]'
+                    : 'Win-Border hover:bg-white/30 active:Win-Border-Rev'
+                }`}
+        >
+            {children}
+        </button>
+    );
+}
+
+export default function NavBarV2() {
+
+  const {state ,openApp} = useAppState();
+
+ return (
+        <div className='Win-Border w-full h-9 bg-primary text-black z-10 shadow-md'>
+            <div className='flex flex-row items-center justify-between h-full px-1'>
+                <div className='flex flex-row items-center h-full'>
+                    <TaskbarButton active={state === "start"} onClick={() => openApp("start")}>
+                        <img className="h-10 w-10 relative right-2" src={WindowsLogo} alt="windows logo" />
+                        <span className="relative right-4">Start</span>
+                    </TaskbarButton>
+
+                    <span className='Win-Border h-6 w-px mx-1'></span>
+
+                    <div className="hover:bg-gray-200">
+                        <img className="h-8 w-8" src={ProfileIcon} alt="profile icon" />
+                    </div>
+
+                    <div className="hover:bg-gray-200">
+                        <img className="h-8 w-8" src={ProjectsIcon} alt="profile icon" />
+                    </div>
+
+                    <div className="hover:bg-gray-200">
+                        <img className="h-8 w-8" src={FileIcon} alt="profile icon" />
+                    </div>
+                   
+                    <span className='Win-Border h-6 w-px mx-1'></span>
+
+                    <TaskbarButton active={state === "gameEngine"} onClick={() => openApp("gameEngine")}>
+                        <img src={GameIcon} alt="" className="h-8 w-8 relative right-2"/>
+                        <span className="relative right-2">Game Engine</span>
+                    </TaskbarButton>
+
+                </div>
+
+                <Clock />
+            </div>
+        </div>
+    );
+}

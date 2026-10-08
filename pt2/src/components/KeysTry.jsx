@@ -1,7 +1,7 @@
-import { useGLTF, Html } from "@react-three/drei";
+import { useGLTF, Html, MeshTransmissionMaterial } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 
 export default function AnimatedModel(props) {
   const groupRef = useRef();
@@ -13,6 +13,17 @@ export default function AnimatedModel(props) {
 
   const { camera, mouse, scene } = useThree();
   const raycaster = new THREE.Raycaster();
+
+  useEffect(() => {
+  if (nodes.Scene) {
+    nodes.Scene.traverse((child) => {
+      if (child.isMesh) {
+        child.castShadow = true;
+        child.receiveShadow = true;
+      }
+    });
+  }
+}, [nodes]);
 
   const boardKey = [
     nodes.Cube005,
@@ -31,13 +42,95 @@ export default function AnimatedModel(props) {
 
   const HotelKey = [nodes.Plane001, nodes.Plane001_1, nodes.Plane001_2];
 
+  nodes.Clasp.visible = false
+
+  // GoKey[1].material = new THREE.MeshPhysicalMaterial({
+  //   color: "silver",
+  //   transmission: 0.6,
+  //   opacity: 0.85,
+  //   transparent: true,
+  //   roughness: 0.05,
+  //   metalness: 0,
+  //   ior: 1.46,
+  //   thickness: 2.0,
+  //   clearcoat: 1,
+  //   clearcoatRoughness: 0.1,
+  //   attenuationDistance: 0.5,
+  //   attenuationColor: new THREE.Color(0x000000),
+  //   specularIntensity: 1,
+  // })
+
+  GoKey[0].material = new THREE.MeshPhysicalMaterial({
+    color: 0x000000,
+    transmission: 0.6,
+    opacity: 0.85,
+    transparent: true,
+    roughness: 0.05,
+    metalness: 0,
+    ior: 1.46,
+    thickness: 2.0,
+    clearcoat: 1,
+    clearcoatRoughness: 0.1,
+    attenuationDistance: 0.5,
+    attenuationColor: new THREE.Color(0x000000),
+    specularIntensity: 1,
+  })
+
+  GoKey[2].material = new THREE.MeshPhysicalMaterial({
+    color: "#a9d6e5",
+    transmission: 0.6,
+    opacity: 0.85,
+    transparent: true,
+    roughness: 0.05,
+    metalness: 0,
+    ior: 1.46,
+    thickness: 2.0,
+    clearcoat: 1,
+    clearcoatRoughness: 0.1,
+    attenuationDistance: 0.5,
+    attenuationColor: new THREE.Color(0xffffff),
+    specularIntensity: 1,
+  })
+
+  HotelKey[0].material = new THREE.MeshPhysicalMaterial({
+    color: "#3cb4ab",
+    transmission: 0.3,
+    opacity: 0.85,
+    transparent: true,
+    roughness: 0.05,
+    metalness: 0,
+    ior: 1.46,
+    thickness: 2.0,
+    clearcoat: 1,
+    clearcoatRoughness: 0.1,
+    attenuationDistance: 0.5,
+    attenuationColor: new THREE.Color(0xffffff),
+    specularIntensity: 1,
+  })
+
+  boardKey[3].material = new THREE.MeshPhysicalMaterial({
+    color: "#3cb4ab",
+    transmission: 0.6,
+    opacity: 0.85,
+    transparent: false,
+    roughness: 0.05,
+    metalness: 0,
+    ior: 1.46,
+    thickness: 2.0,
+    clearcoat: 1,
+    clearcoatRoughness: 0.1,
+    attenuationDistance: 0.5,
+    attenuationColor: new THREE.Color(0xffffff),
+    specularIntensity: 1,
+  })
+
   // Manually changing boardKey materials
   boardKey[0].material = new THREE.MeshBasicMaterial({
     color: "gray",
     transparent: true,
     opacity: 0.5,
   });
-  boardKey[3].material = new THREE.MeshStandardMaterial({ color: "#6E88B3" });
+  // boardKey[3].material = new THREE.MeshStandardMaterial({ color: "#6E88B3" });
 
   const allMeshes = [
     ...boardKey,
@@ -131,26 +224,6 @@ export default function AnimatedModel(props) {
   return (
     <group ref={groupRef} {...props}>
       <primitive object={nodes.Scene} />
-      {showTitle && (
-        <Html>
-          <div
-            style={{
-              position: "fixed",
-              top: pos.y,
-              left: pos.x,
-              background: "#060606",
-              color: "#B3CBF6",
-              padding: "5px 20px",
-              borderRadius: 4,
-              pointerEvents: "none",
-              whiteSpace: "nowrap",
-              fontSize: "1.7em",
-            }}
-          >
-            {hoveredKey}
-          </div>
-        </Html>
-      )}
     </group>
   );
 }
