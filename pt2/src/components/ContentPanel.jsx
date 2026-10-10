@@ -6,26 +6,27 @@ import { FcFolder, FcOpenedFolder } from 'react-icons/fc';
 const contentPanel = [
     {
         id: 0,
-        parent: "Projects",
+        parent: "Assets",
         child: [
-            { name: "Baduk", info: "A Go board game engine built in Python with a custom rules validator and SGF import/export.", tags: ["Python", "Game AI"] },
-            { name: "Game Engine", info: "A lightweight 2D engine written in C++ with an ECS architecture and OpenGL renderer.", tags: ["C++", "OpenGL"] },
-            { name: "Website", info: "This portfolio site — built with React, Tailwind, and Vite, styled like a desktop OS.", tags: ["React", "Tailwind"] },
+            { name: "Keychain", info: "A 3D model of a keychain, used on previous portfolio.", tags: ["Blender", "3D Model"] },
+            { name: "Keyboard Keychain", info: "Used to represent all the game projects made so far.", tags: ["Blender", "3D Model"] },
+            { name: "Go Stone Keychain", info: "Used to represent a Alpha-Go AI Engine project I worked on.", tags: ["Blender", "3D Model"] },
         ],
     },
     {
         id: 1,
-        parent: "About",
+        parent: "Game Projects",
         child: [
-            { name: "Skills", info: "JavaScript, React, Python, C++, Tailwind, and a growing interest in graphics programming.", tags: [] },
-            { name: "Education", info: "Studying Computer Science, focused on systems and graphics.", tags: [] },
+            { name: "Pinball", info: "WIP.", tags: [] },
+            { name: "RPG", info: "WIP.", tags: [] },
         ],
     },
     {
         id: 2,
-        parent: "Profile",
+        parent: "About",
         child: [
-            { name: "Me", info: "Hey, I'm the developer behind this site. Welcome to my desktop.", tags: [] },
+            { name: "Pictures", info: "", tags: [] },
+            { name: "Libraries", info: "", tags: [] },
         ],
     },
 ];
@@ -74,7 +75,7 @@ function Popup({ item, zIndex, onClose, onFocus }) {
         >
             <div
                 onMouseDown={onMouseDown}
-                className='flex items-center justify-between bg-[#00017D] px-2 h-8 cursor-move'
+                className='flex items-center justify-between bg-secondary px-2 h-8 cursor-move'
             >
                 <span className='text-sm font-medium text-white'>{item.name}</span>
                 <button

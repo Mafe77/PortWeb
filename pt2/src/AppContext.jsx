@@ -4,7 +4,7 @@ import { createContext, useContext, useState } from 'react';
 const AppContext = createContext(null);
 
 export function AppProvider({ children }) {
-  const [state, setState] = useState("gameEngine");
+  const [state, setState] = useState("start");
   const openApp = (name) => setState(name);
 
   return (

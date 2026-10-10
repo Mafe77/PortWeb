@@ -3,6 +3,7 @@ import HomePage from './HomePage'
 import ContentPanel from './ContentPanel';
 import NavBarV2 from './NavBarV2';
 import { useAppState } from "../AppContext.jsx";
+import ContentPanelv2 from './ContentPanelv2.jsx';
 
 
 
@@ -13,10 +14,10 @@ export default function Home() {
     <div className='Win-Border flex flex-col h-screen w-screen overflow-hidden text-white'>
         <div className='Title shrink-0 w-full h-9 flex flex-row items-center justify-between bg-secondary text-white p-2'>
 
-            <span className='px-2 text-small'>Portfolio</span>
+            <span className='px-2 text-small'>Game Engine</span>
 
             <div className='flex flex-row h-full text-sm text-black'>
-                <button className='Win-Border mr-2 w-6 h-fit flex items-center justify-center hover:bg-gray-400 bg-primary'>—</button>
+                <button className='Win-Border mr-2 w-6 h-fit flex items-center justify-center hover:bg-gray-400 bg-primary' onClick={() => openApp("start")}>—</button>
                 <button className='Win-Border mr-2 w-6 h-fit flex items-center justify-center hover:bg-gray-400 bg-primary'>☐</button>
                 <button className='Win-Border w-6 h-fit flex items-center justify-center hover:bg-gray-400 bg-primary' onClick={() => openApp("start")}>✕</button>
             </div>
@@ -48,7 +49,8 @@ export default function Home() {
                 Content
             </h2>
 
-            <ContentPanel/>
+            {/* <ContentPanel/> */}
+            <ContentPanelv2 />
         </div>
 
         <NavBarV2/>
