@@ -13,6 +13,7 @@ import {
   SoftShadows,
   OrthographicCamera
 } from "@react-three/drei";
+import { EffectComposer,Pixelation } from '@react-three/postprocessing'
 
 function HomePage() {
 
@@ -53,6 +54,11 @@ function HomePage() {
                 shadow-camera-top={10}
                 shadow-camera-bottom={-10}
                 />
+                <EffectComposer>
+                    <Pixelation
+                        granularity={3} // pixel granularity
+                    />
+                </EffectComposer>
           </Suspense>
         </Canvas>
     </div>

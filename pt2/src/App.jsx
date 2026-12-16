@@ -1,28 +1,28 @@
 import "./App.css";
-import { useAppState } from "./AppContext.jsx";
-import { useState, useEffect, Component } from "react";
+
+import AboutPage from "./components/AboutPage.jsx";
 import GameEngine from "./components/GameEngine.jsx";
-import { PiWindowsLogo } from "react-icons/pi";
-import Start from "./components/Start.jsx";
-import NavBarV2 from "./components/NavBarV2.jsx";
+
+import Portfolio from "./components/mainPage.jsx";
+import SafeDriving from "./components/SafeDriving.jsx";
+import AlphaGo from "./components/AlphaGo.jsx";
+
+import {BrowserRouter, Routes, Route} from 'react-router-dom';
 
 
 function App() {
 
-  const { state } = useAppState();
-
-
-  const componentMap = {
-    gameEngine: <GameEngine/>,
-    start: <Start/>
-  }
 
   return (
-    <>
-      {componentMap[state]}
-
-      {/* <NavBarV2/> */}
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Portfolio/>} />
+        <Route path="/GameEngine" element={<GameEngine/>} />
+        <Route path="/SafeDriving" element={<SafeDriving/>} />
+        <Route path="/AlphaGo" element={<AlphaGo/>} />
+        <Route path="/about" element={<AboutPage/>} />
+      </Routes>     
+    </BrowserRouter>
   );
 }
 

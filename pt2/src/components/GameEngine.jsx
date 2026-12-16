@@ -1,60 +1,102 @@
-import { useState, useEffect } from 'react';
-import HomePage from './HomePage'
-import ContentPanel from './ContentPanel';
-import NavBarV2 from './NavBarV2';
-import { useAppState } from "../AppContext.jsx";
-import ContentPanelv2 from './ContentPanelv2.jsx';
+import AuroraField from "./AuroraField.jsx";
+import Reveal from "./Reveal.jsx";
+import {Link} from 'react-router-dom';
+
+import e1 from '../assets/Engine1.png'
+import e2 from '../assets/Engine2.png'
 
 
 
-export default function Home() {
-    const {state ,openApp} = useAppState();
+const BG_COLORS = ["#2FA3DC", "#3F66A8", "#8CC8E3", "#2FA3DC", "#C3D3E3"];
 
+const NAV = [
+  { name: "HOME", href: "/" },
+  { name: "GAME ENGINE", href: "/GameEngine" },
+  { name: "ABOUT", href: "/about" },
+];
+
+const META = [
+  { label: "Year", value: "2026" },
+  { label: "Language", value: "C++" },
+];
+
+const IMAGES = [
+  { 
+    src: e1, 
+    alt: "1",
+    caption: "1" 
+  },
+  { 
+    src: e2, 
+    alt: "2",
+    caption: "2" 
+  },
+];
+
+
+export default function GameEngine() {
   return (
-    <div className='Win-Border flex flex-col h-screen w-screen overflow-hidden text-white'>
-        <div className='Title shrink-0 w-full h-9 flex flex-row items-center justify-between bg-secondary text-white p-2'>
+    <AuroraField colors={BG_COLORS} background="#5C8DBE" blend="source-over" vignette={false}>
+      <div className="relative min-h-screen px-[6%] py-8 text-white">
+        {/* Left column: brand, nav, project info */}
+        <aside className="md:fixed md:left-[6%] md:top-8 md:bottom-16 md:w-52 flex flex-col">
+          <div>
+            <h1 className="text-xl font-bold leading-none tracking-wide">MARIA TALHAFERRO</h1>
+            <h2 className="text-sm font-semibold">Portfolio 2026</h2>
+          </div>
 
-            <span className='px-2 text-small'>Game Engine</span>
+          <nav className="mt-10 flex flex-col gap-1 text-xs font-light">
+            {NAV.map((item) => (
+              <Link key={item.name} to={item.href} className="hover:opacity-70">
+                {item.name}
+              </Link>
+            ))}
+          </nav>
 
-            <div className='flex flex-row h-full text-sm text-black'>
-                <button className='Win-Border mr-2 w-6 h-fit flex items-center justify-center hover:bg-gray-400 bg-primary' onClick={() => openApp("start")}>—</button>
-                <button className='Win-Border mr-2 w-6 h-fit flex items-center justify-center hover:bg-gray-400 bg-primary'>☐</button>
-                <button className='Win-Border w-6 h-fit flex items-center justify-center hover:bg-gray-400 bg-primary' onClick={() => openApp("start")}>✕</button>
-            </div>
-        </div>
-
-        <div className='Nav shrink-0 w-full h-6 flex flex-row text-sm bg-primary text-black'>
-            <ul className='flex flex-row m-1'>
-                <li className='px-2'>File</li>
-                <li className='px-2'>View</li>
-                <li className='px-2'>Help</li>
-            </ul>
-        </div>
-
-        <div className='Win-Border-Rev flex-1 flex flex-row min-h-0 text-black'>
-            <div className='Win-Button Left-Bar shrink-0 w-40 h-full bg-primary'>
-                <h2 className='Win-Border-B-L w-min px-2 pr-4 text-sm'>Hierarchy</h2>
-                <div className='Win-Border-Half inset-0 h-[95%] '>
-
+          <div className="mt-10 md:mt-auto">
+            <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-xs">
+              {META.map((m) => (
+                <div key={m.label} className="contents">
+                  <dt className="font-light">{m.label}</dt>
+                  <dd className="font-light">{m.value}</dd>
                 </div>
-            </div>
+              ))}
+            </dl>
+            <a
+              href="https://github.com/Mafe77/GameEngine"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 block text-lg hover:opacity-70"
+            >
+              GitHub
+            </a>
+          </div>
+        </aside>
 
-            <div className='Win-Border-Rev Scene relative flex-1 h-full'>
-                <HomePage/>
-            </div>
-        </div>
+        {/* Main content */}
+        <main className="pt-16 md:pt-20 md:pl-52">
+          <div className="mx-auto max-w-3xl">   {/* one shared width, so one shared left edge */}
+            <h1 className="text-6xl md:text-7xl font-bold tracking-wide">Game Engine</h1>
 
-        <div className='Content w-full h-50 bg-primary flex flex-col text-black'>
-            <h2 className='Win-Border-B-L w-fit px-2 pr-4 text-sm border-t-2 border-blue-400'>
-                Content
-            </h2>
+            <section className="mt-16">
+              <h2 className="text-3xl font-semibold">Introduction</h2>
+              <p className="mt-4 max-w-md text-base leading-7 text-white/85">
+                I started this project with the goal to learn C++ and graphics programming. I mainly
+                focused on using OpenGL for all of the rendering but kept the project's framework
+                flexible and abstract for future Vulkan implementation.
+              </p>
+            </section>
 
-            {/* <ContentPanel/> */}
-            <ContentPanelv2 />
-        </div>
-
-        <NavBarV2/>
-      
-    </div>
-  )
+            <section className="mt-24 flex flex-col gap-16 pb-32">
+              {IMAGES.map((img) => (
+                <Reveal key={img.src}>
+                  <img src={img.src} alt={img.alt} className="w-full rounded-lg shadow-xl" />
+                </Reveal>
+              ))}
+            </section>
+          </div>
+        </main>
+      </div>
+    </AuroraField>
+  );
 }
