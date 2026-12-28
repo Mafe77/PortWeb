@@ -2,6 +2,7 @@ import AuroraField from "./AuroraField.jsx";
 import Reveal from "./Reveal.jsx";
 import {Link} from 'react-router-dom';
 
+import e0 from '../assets/bunnyproj.gif'
 import e1 from '../assets/Engine1.png'
 import e2 from '../assets/Engine2.png'
 
@@ -25,6 +26,11 @@ const IMAGES = [
     src: e1, 
     alt: "1",
     caption: "1" 
+  },
+  { 
+    src: e0, 
+    alt: "0",
+    caption: "0" 
   },
   { 
     src: e2, 

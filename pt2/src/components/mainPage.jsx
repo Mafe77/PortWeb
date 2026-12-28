@@ -13,7 +13,7 @@ const BG_COLORS = ["#2FA3DC", "#3F66A8", "#8CC8E3", "#2FA3DC", "#C3D3E3"];
   const CARDS = [
       {
           id: 0,
-          name: "AI Card",
+          name: "Game Card",
           img: gameCard,
           href: "/GameEngine"
       },
@@ -31,19 +31,19 @@ const BG_COLORS = ["#2FA3DC", "#3F66A8", "#8CC8E3", "#2FA3DC", "#C3D3E3"];
       },
       {
           id: 3,
-          name: "AI Card",
+          name: "Bunny Card",
           img: rpgCard,
-          href: "/"
+          href: "/BunnyProj"
       },
       {
           id: 4,
-          name: "AI Card",
+          name: "Empty Card",
           img: emptyCard,
           href: "/"
       },
       {
           id: 5,
-          name: "AI Card",
+          name: "Empty Card",
           img: emptyCard,
           href: "/about"
       },
